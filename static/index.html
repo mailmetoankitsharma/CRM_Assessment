@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead CRM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%235487ff' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='16' fill='none' stroke='%23a98df5' stroke-width='6'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/reference.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  /* apply the saved theme before first paint, so there is no flash */
+  try { if (localStorage.getItem('crm_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+</script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-container">
+    <div class="login-logo">
+      <svg viewBox="0 0 100 100" width="72" height="72" aria-hidden="true">
+        <circle cx="50" cy="50" r="34" fill="none" stroke-width="5" style="stroke: var(--accent-blue)"/>
+        <circle cx="50" cy="50" r="20" fill="none" stroke-width="5" style="stroke: var(--accent-purple)"/>
+        <circle cx="50" cy="50" r="5" style="fill: var(--accent-cyan)"/>
+      </svg>
+    </div>
+    <div class="login-title">Lead CRM</div>
+    <div class="login-subtitle">Lead Management System</div>
+
+    <!-- sign in -->
+    <form id="loginForm" class="auth-pane" novalidate>
+      <div class="login-success" id="loginNotice" role="status"></div>
+      <div class="form-group"><label class="form-label" for="email">Email</label><input type="email" id="email" autocomplete="username" required></div>
+      <div class="form-group"><label class="form-label" for="password">Password</label><input type="password" id="password" autocomplete="current-password" required></div>
+      <div class="login-error" id="loginError" role="alert"></div>
+      <button type="submit" class="login-btn" id="loginBtn">SIGN IN</button>
+      <button type="button" class="login-link" id="showForgot">Forgot password?</button>
+    </form>
+
+    <!-- forgot password -->
+    <form id="forgotForm" class="auth-pane" hidden novalidate>
+      <div class="pane-title">Reset your password</div>
+      <div class="pane-sub">Enter your account email and we will issue a reset token.</div>
+      <div class="form-group"><label class="form-label" for="forgotEmail">Email</label><input type="email" id="forgotEmail" autocomplete="username" required></div>
+      <div class="login-error" id="forgotError" role="alert"></div>
+      <button type="submit" class="login-btn" id="forgotBtn">SEND RESET TOKEN</button>
+      <button type="button" class="login-link" data-back="loginForm">Back to sign in</button>
+    </form>
+
+    <!-- set new password -->
+    <form id="resetForm" class="auth-pane" hidden novalidate>
+      <div class="pane-title">Choose a new password</div>
+      <div class="login-success" id="resetInfo" role="status"></div>
+      <div class="form-group"><label class="form-label" for="resetToken">Reset token</label><input type="text" id="resetToken" autocomplete="off" required></div>
+      <div class="form-group"><label class="form-label" for="newPassword">New password</label><input type="password" id="newPassword" autocomplete="new-password" required></div>
+      <div class="login-hint" id="resetHint"></div>
+      <div class="login-error" id="resetError" role="alert"></div>
+      <button type="submit" class="login-btn" id="resetBtn">SET NEW PASSWORD</button>
+      <button type="button" class="login-link" data-back="loginForm">Back to sign in</button>
+    </form>
+
+    <div class="login-footer"><span><span class="status-dot" id="loginDot"></span><span id="loginHealth">Checking...</span></span><span id="loginClock">--:--:--</span></div>
+  </div>
+</div>
+<canvas class="shader-bg" id="loginShaderBg"></canvas>
+
+<!-- LOADING SCREEN -->
+<div id="transitionScreen"><div class="transition-content"><div class="transition-text" id="transitionText"></div><div class="transition-bar"><div class="transition-bar-fill"></div></div></div></div>
+
+<!-- MAIN APP -->
+<div id="mainApp">
+  <header class="app-header">
+    <div class="header-left">
+      <div class="header-logo">
+        <svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true">
+          <circle cx="50" cy="50" r="34" fill="none" stroke-width="7" style="stroke: var(--accent-blue)"/>
+          <circle cx="50" cy="50" r="20" fill="none" stroke-width="7" style="stroke: var(--accent-purple)"/>
+        </svg>
+      </div>
+      <span class="header-title">Lead CRM</span>
+    </div>
+    <div class="header-right">
+      <div class="header-status"><span class="status-dot" id="connDot"></span><span id="connText">Connected</span></div>
+      <span class="header-user" id="headerUser">--</span>
+      <span class="role-pill" id="headerRole"></span>
+      <div class="header-extras" id="headerExtras"></div>
+      <button class="theme-btn" id="themeBtn" type="button">Dark</button>
+      <button class="theme-btn" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="nav-tabs" id="navTabs" aria-label="Main"></nav>
+    <main id="pageRoot"></main>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+<canvas class="shader-bg" id="dashboardShaderBg" style="display:none"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/shader.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/pages/common.js"></script>
+<script src="js/pages/leads.js"></script>
+<script src="js/pages/lead-detail.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/reports.js"></script>
+<script src="js/pages/logs.js"></script>
+<script src="js/pages/notifications.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

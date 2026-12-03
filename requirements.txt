@@ -1,0 +1,16 @@
+# CRM — direct dependencies only (pip install -r requirements.txt)
+# Versions are the ones this build was developed and tested against
+# (Python 3.12). Transitive packages — pydantic, starlette, anyio, h11, etc. —
+# are resolved by pip, so they are not pinned here.
+
+# --- Application ---
+fastapi==0.165.0            # routing, validation, /docs
+uvicorn==0.55.0             # ASGI server
+SQLAlchemy==2.1.9           # ORM + SQLite driver
+bcrypt==5.0.0               # password hashing
+PyJWT==2.15.1               # login + password-reset tokens
+python-multipart==0.0.34    # form body of POST /auth/login
+
+# --- Tests ---
+pytest==9.2.0
+httpx==0.29.0               # fastapi.testclient needs it
