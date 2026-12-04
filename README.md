@@ -16,9 +16,13 @@ SPA from the same process, on the same port. No build step, no Node, no CORS con
 ## 1. Run it
 
 ```bat
-cd C:\Users\Ankit\Documents\Qoder\2026-12-01\7ef13371\crm
-copy .env.example .env
-venv\Scripts\python.exe -m uvicorn main:app --reload --port 8000
+cd crm
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # macOS / Linux
+pip install -r requirements.txt
+cp .env.example .env           # Windows: copy .env.example .env
+python -m uvicorn main:app --reload --port 8000
 ```
 
 The `copy` step is required once: **the server refuses to start unless `CRM_JWT_SECRET` and
