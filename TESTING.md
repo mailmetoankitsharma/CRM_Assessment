@@ -348,7 +348,6 @@ Stated plainly so nothing in this report overclaims:
 ```bat
 cd crm
 venv\Scripts\python.exe -X utf8 -W ignore -m pytest -q
-md5sum crm.db
 ```
 
 Expected: `295 passed`, and the same MD5 you recorded before the run — the suite's own
