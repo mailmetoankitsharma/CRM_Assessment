@@ -21,7 +21,7 @@ python -m venv venv
 venv\Scripts\activate          # Windows
 # source venv/bin/activate     # macOS / Linux
 pip install -r requirements.txt
-cp .env.example .env           # Windows: copy .env.example .env
+copy .env.example .env
 python -m uvicorn main:app --reload --port 8000
 ```
 
