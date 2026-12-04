@@ -346,7 +346,7 @@ Stated plainly so nothing in this report overclaims:
 ## 9. Reproduce everything
 
 ```bat
-cd C:\Users\Ankit\Documents\Qoder\2026-12-01\7ef13371\crm
+cd crm
 venv\Scripts\python.exe -X utf8 -W ignore -m pytest -q
 md5sum crm.db
 ```
