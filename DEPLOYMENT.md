@@ -6,7 +6,7 @@ running it somewhere other than a laptop.
 All commands are Windows CMD and assume you are inside the `crm` folder:
 
 ```bat
-cd C:\Users\Ankit\Documents\Qoder\2026-12-01\7ef13371\crm
+cd crm
 ```
 
 ---
