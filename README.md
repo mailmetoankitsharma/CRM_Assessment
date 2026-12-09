@@ -16,7 +16,6 @@ SPA from the same process, on the same port. No build step, no Node, no CORS con
 ## 1. Run it
 
 ```bat
-cd crm
 python -m venv venv
 venv\Scripts\activate          # Windows
 # source venv/bin/activate     # macOS / Linux
