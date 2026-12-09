@@ -9,7 +9,7 @@ Backend and frontend are **one service**: FastAPI serves the JSON API and the st
 SPA from the same process, on the same port. No build step, no Node, no CORS config.
 
 **Status:** all 12 build steps complete · **295 automated tests pass** · database holds
-**41 demo leads** across 4 users · run it with one command.
+**41 demo leads** across 4 users · runs from a clean clone.
 
 ---
 
@@ -137,7 +137,7 @@ invalidates outstanding reset tokens.
 venv\Scripts\python.exe -X utf8 -W ignore -m pytest -q
 ```
 
-`295 passed in 57.74s`. Tests run against a throwaway temp database —
+`295 passed, 0 failed` (about a minute; the exact time is machine-dependent). Tests run against a throwaway temp database —
 `conftest.py` sets `DATABASE_URL`, plus its own `CRM_JWT_SECRET` / `CRM_API_KEY`, before
 importing the app, and hard-asserts that the engine is not pointing at `crm.db`, so no test
 can ever touch real data. Details and the manual walkthrough: [TESTING.md](TESTING.md).
@@ -147,10 +147,10 @@ can ever touch real data. Details and the manual walkthrough: [TESTING.md](TESTI
 ## 6. Layout
 
 ```
-crm/
+CRM_Assessment/        repo root, created by git clone — no crm/ subfolder inside it
   main.py              the whole backend: models, auth, endpoints, reports (35 routes)
   seed.py              4 users (1 Admin + 3 RMs)
-  seed_leads.py        36 demo leads, 12 per RM, spread across stages
+  seed_leads.py        36 demo leads (12 per RM) — the shipped crm.db already holds 41
   backup.py            safe online backup + integrity check -> backups/
   conftest.py          temp-DB guard and shared fixtures
   test_step7..11.py    backend suites (276 tests)

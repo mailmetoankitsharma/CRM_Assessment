@@ -339,14 +339,14 @@ Stated plainly so nothing in this report overclaims:
   bucket flip a few hours from its local midnight.
 - **The local `.env` must not travel with the submission.** `main.py` has no fallback
   secrets — it aborts at startup if `CRM_JWT_SECRET` / `CRM_API_KEY` are absent — so the
-  demo values live only in `crm/.env` (git-ignored, not zipped). `.env.example` documents
+  demo values live only in the project's own `.env` (git-ignored, not zipped). `.env.example` documents
   them, and `conftest.py` supplies its own throwaway values for the tests, which is why
   `295 passed` works without `.env` existing.
 
 ## 9. Reproduce everything
 
 ```bat
-cd crm
+cd CRM_Assessment          # the folder git clone created — this is the project root
 venv\Scripts\python.exe -X utf8 -W ignore -m pytest -q
 ```
 
