@@ -49,7 +49,7 @@ def require_env(name: str, hint: str) -> str:
     if not value:
         raise SystemExit(
             f"\nStartup failed: {name} is not set. {hint}\n"
-            f"  1. copy crm/.env.example to crm/.env  (copy .env.example .env)\n"
+            f"  1. copy .env.example .env\n"
             f"  2. put a value for {name} in it, or set it in the environment\n"
             f"  3. start the server again\n"
         )
