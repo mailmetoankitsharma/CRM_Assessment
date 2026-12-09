@@ -3,13 +3,10 @@
 Everything needed to get this CRM running from a clean checkout, plus the notes for
 running it somewhere other than a laptop.
 
-All commands are Windows CMD. Clone, then work from the folder Git creates — that folder
-*is* the project root; there is no `crm` subfolder inside it:
-
-```bat
-git clone https://github.com/mailmetoankitsharma/CRM_Assessment.git
-cd CRM_Assessment
-```
+All commands are Windows CMD. Run commands from the repository root — the folder containing
+`main.py` and `requirements.txt`. After cloning, open a terminal in that folder. If you are
+in the parent directory instead, first `cd CRM_Assessment` (or whatever folder you cloned the
+repo into), then run the documented commands.
 
 ---
 
@@ -75,7 +72,7 @@ If either required variable is missing or blank, `main.py` stops immediately and
 
 ```
 Startup failed: CRM_JWT_SECRET is not set. It signs every login and password-reset token.
-  1. copy crm/.env.example to crm/.env  (copy .env.example .env)
+  1. copy .env.example .env
   2. put a value for CRM_JWT_SECRET in it, or set it in the environment
   3. start the server again
 ```
@@ -92,7 +89,7 @@ venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
 How the values are resolved, in priority order:
 
 1. A real environment variable (set in the shell, in systemd, in Docker, in the PaaS panel).
-2. `.env` in the folder you start the server from, read by `load_env_file()` when `main.py` is imported.
+2. `.env` in the repository root, read by `load_env_file()` when `main.py` is imported.
 3. Nothing — startup aborts with the message above.
 
 `.env` needs no extra package, and **`.env` itself must never be committed or put in the
@@ -104,8 +101,9 @@ export CRM_API_KEY="$(python -c 'import secrets;print(secrets.token_hex(16))')"
 ```
 
 > `DATABASE_URL` with a relative SQLite path is resolved from the **current working
-> directory**, not from `main.py`. Always start the server from the project root (the folder
-> holding `main.py`), or write the full path: `sqlite:///C:/path/to/CRM_Assessment/crm.db`.
+> directory**, not from `main.py`. Always start the server from the repository root (the
+> folder holding `main.py` and `requirements.txt`), or write the full path:
+> `sqlite:///C:/path/to/CRM_Assessment/crm.db`.
 
 ---
 
@@ -202,11 +200,17 @@ second never overwrite each other. Optional arguments:
 venv\Scripts\python.exe backup.py crm.db D:\crm-backups
 ```
 
-Restore = stop the server, copy the backup over `crm.db`, start again:
+Restore = stop the server, copy the backup over `crm.db`, start again. List `backups\` first
+and use the filename `backup.py` actually created:
 
 ```bat
+dir backups
 copy /Y backups\crm_backup_20261202_161454.db crm.db
 ```
+
+The dated file above is from this machine's run — `backups/` is git-ignored, so **a fresh
+clone contains no backups**. On a new machine, run `backup.py` once to create one before
+trying to restore.
 
 Before any destructive demo step (mass delete, re-seed), take a backup first.
 
@@ -259,7 +263,7 @@ Ordered by what actually blocks a real deployment:
 | `Startup failed: CRM_JWT_SECRET is not set` (server exits at once) | No `.env` and no exported variable. `copy .env.example .env`, or set the variable in the environment — see §2 |
 | `Could not bind to port 8000` / `Address already in use` | Another instance is running. Stop it, or use `--port 8010` |
 | `ModuleNotFoundError: fastapi` | You are using the system Python. Call `venv\Scripts\python.exe`, not `python` |
-| `unable to open database file` | Wrong working directory, or `DATABASE_URL` points at a folder that does not exist. Run from the project root (the folder holding `main.py`) |
+| `unable to open database file` | Wrong working directory, or `DATABASE_URL` points at a folder that does not exist. Run from the repository root (the folder holding `main.py` and `requirements.txt`) |
 | `database is locked` | Another process holds `crm.db` (DB Browser, an editor, a second server). Close it; the app itself uses short transactions |
 | Login returns `401 Wrong email or password` | Typo or different case — emails are matched exactly. Re-run `seed.py` if the users were never created |
 | Intake returns `401 Invalid or missing API key` | Header name must be `X-API-Key` and the value must equal `CRM_API_KEY` |
